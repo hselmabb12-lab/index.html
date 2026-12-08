@@ -190,7 +190,136 @@
             // Affiche un message si aucun film ne correspond
             messageVide.style.display = trouve ? "none" : "block";
         }
-    </script>
+    </script> 
+    <!-- Section Carrousel d'images défilantes -->
+<section class="section-films">
+  <h2>Affiches &amp; Images</h2>
+  <div class="carrousel-defilant">
+    <div class="carte-image">
+      <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80" alt="Extrait Film 1">
+      <span>Le Mystère de la Nuit</span>
+    </div>
+    <div class="carte-image">
+      <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="Extrait Film 2">
+      <span>Film 2 — Extrait</span>
+    </div>
+    <div class="carte-image">
+      <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="Extrait Film 3">
+      <span>Sintel — Aperçu</span>
+    </div>
+  </div>
+</section>
+
+<!-- Section Extraits vidéo défilants -->
+<section class="section-films">
+  <h2>Extraits en défilement</h2>
+  <div class="extraits-defilants">
+    <article class="carte-extrait">
+      <div class="cadre-video">
+        <iframe src="https://www.youtube.com/embed/eRsGyueVLvQ" title="Extrait Sintel" allowfullscreen></iframe>
+      </div>
+      <h3>Sintel</h3>
+      <p>Extrait vidéo — Aventure &amp; animation.</p>
+    </article>
+
+    <article class="carte-extrait">
+      <div class="cadre-video">
+        <iframe src="https://www.youtube.com/embed/aqz-KE-bpKQ" title="Extrait Big Buck Bunny" allowfullscreen></iframe>
+      </div>
+      <h3>Big Buck Bunny</h3>
+      <p>Extrait vidéo — Comédie courte.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .section-films {
+    padding: 16px;
+    color: #ffffff;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .section-films h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  /* Défilement horizontal fluide sur mobile */
+  .carrousel-defilant,
+  .extraits-defilants {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .carte-image {
+    flex: 0 0 75%;
+    scroll-snap-align: start;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #1c1c1e;
+  }
+
+  .carte-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .carte-image span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 8px 10px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .carte-extrait {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+    background: #18181b;
+    border-radius: 12px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  .cadre-video {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* Format 16:9 */
+    border-radius: 8px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .cadre-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .carte-extrait h3 {
+    margin: 10px 0 4px;
+    font-size: 1rem;
+  }
+
+  .carte-extrait p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #b3b3b3;
+  }
+</style>
+
 
 </body>
 </html>
