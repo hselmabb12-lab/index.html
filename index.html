@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinéStream - Recherche</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f0f0f;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        /* Bannière d'extraits qui défilent */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            background: #000;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .slide.active {
+            display: block;
+        }
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+        }
+        .slide-info {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+        }
+        .slide-info h2 {
+            margin: 0;
+            font-size: 28px;
+        }
+        /* Barre de recherche avec loupe */
+        .search-section {
+            padding: 40px 20px;
+            text-align: center;
+            background-color: #181818;
+        }
+        .search-box {
+            display: inline-flex;
+            align-items: center;
+            background: #2a2a2a;
+            border-radius: 25px;
+            padding: 12px 20px;
+            width: 85%;
+            max-width: 500px;
+        }
+        .search-box span {
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            width: 100%;
+            outline: none;
+        }
+        /* Les vidéos sont cachées par défaut (display: none) */
+        .video-container {
+            display: none; 
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 30px 20px;
+        }
+        .video-card {
+            background-color: #1e1e1e;
+            border-radius: 10px;
+            padding: 15px;
+            width: 300px;
+        }
+        iframe {
+            width: 100%;
+            height: 170px;
+            border-radius: 8px;
+        }
+        h3 {
+            margin: 10px 0 0;
+            font-size: 18px;
+        }
+        #aucunResultat {
+            display: none;
+            text-align: center;
+            color: #aaa;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Extraits qui défilent sur l'accueil -->
+    <div class="carousel">
+        <div class="slide active">
+            <img src="https://unsplash.com" alt="Film 1">
+            <div class="slide-info">
+                <h2>🔥 À l'affiche : L'Aventure Spatiale</h2>
+                <p>Utilisez la recherche ci-dessous pour trouver un film</p>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="https://unsplash.com" alt="Film 2">
+            <div class="slide-info">
+                <h2>🎬 Nouveauté : Le Mystère de la Nuit</h2>
+                <p>Tapez le titre d'une vidéo dans la loupe</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Barre de recherche avec loupe -->
+    <div class="search-section">
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchBar" onkeyup="filtrerVideos()" placeholder="Tapez le nom d'un film pour le trouver...">
+        </div>
+        <p id="aucunResultat">Aucune vidéo trouvée pour cette recherche.</p>
+    </div>
+
+    <!-- 3. Catalogue caché (apparaît uniquement lors de la recherche) -->
+    <div class="video-container" id="videoList">
+        <div class="video-card">
+            <iframe src="https://youtube.com" frameborder="0" allowfullscreen></iframe>
+            <h3>Big Buck Bunny</h3>
+        </div>
+
+        <div class="video-card">
+            <iframe src="https://youtube.com" frameborder="0" allowfullscreen></iframe>
+            <h3>Sintel</h3>
+        </div>
+
+        <div class="video-card">
+            <iframe src="https://youtube.com" frameborder="0" allowfullscreen></iframe>
+            <h3>Tears of Steel</h3>
+        </div>
+    </div>
+
+    <script>
+        // Défilement automatique en haut
+        let index = 0;
+        const slides = document.querySelectorAll('.slide');
+        setInterval(() => {
+            slides[index].classList.remove('active');
+            index = (index + 1) % slides.length;
+            slides[index].classList.add('active');
+        }, 3000);
+
+        // Afficher les vidéos uniquement si l'utilisateur tape quelque chose
+        function filtrerVideos() {
+            let input = document.getElementById('searchBar').value.toLowerCase().trim();
+            let container = document.getElementById('videoList');
+            let cards = document.getElementsByClassName('video-card');
+            let messageVide = document.getElementById('aucunResultat');
+
+            // Si la barre est vide, on cache toutes les vidéos
+            if (input === "") {
+                container.style.display = "none";
+                messageVide.style.display = "none";
+                return;
+            }
+
+            // Sinon, on affiche le catalogue et on filtre
+            container.style.display = "flex";
+            let trouve = false;
+
+            for (let i = 0; i < cards.length; i++) {
+                let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+                if (title.includes(input)) {
+                    cards[i].style.display = "block";
+                    trouve = true;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+
+            // Affiche un message si aucun film ne correspond
+            messageVide.style.display = trouve ? "none" : "block";
+        }
+    </script>
+
+</body>
+</html>
